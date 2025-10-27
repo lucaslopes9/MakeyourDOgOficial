@@ -1,0 +1,151 @@
+{
+  "hotDogIngredients": [
+    {
+      "id": "ing-101",
+      "name": "Salsicha Tradicional",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-110",
+      "name": "Salsicha Artesanal de Porco",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-111",
+      "name": "Salsicha Vegetariana (Soja)",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-102",
+      "name": "Pão de Hot Dog Tradicional",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-112",
+      "name": "Pão Integral",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-113",
+      "name": "Pão Australiano",
+      "category": "Base",
+      "unit": "unidade",
+      "available": true
+    },
+    {
+      "id": "ing-103",
+      "name": "Ketchup",
+      "category": "Molhos",
+      "unit": "ml",
+      "available": true
+    },
+    {
+      "id": "ing-104",
+      "name": "Mostarda",
+      "category": "Molhos",
+      "unit": "ml",
+      "available": true
+    },
+    {
+      "id": "ing-105",
+      "name": "Cebola Picada",
+      "category": "Vegetais",
+      "unit": "gramas",
+      "available": true
+    },
+    {
+      "id": "ing-106",
+      "name": "Purê de Batata",
+      "category": "Adicionais",
+      "unit": "gramas",
+      "available": false
+    },
+    {
+      "id": "ing-107",
+      "name": "Batata Palha",
+      "category": "Adicionais",
+      "unit": "gramas",
+      "available": true
+    },
+    {
+      "id": "ing-108",
+      "name": "Maionese",
+      "category": "Molhos",
+      "unit": "ml",
+      "available": true
+    },
+    {
+      "id": "ing-109",
+      "name": "Queijo Ralado",
+      "category": "Adicionais",
+      "unit": "gramas",
+      "available": true
+    }
+  ],
+  "systemStatus": {
+    "apiStatus": "online",
+    "lastUpdate": "2025-07-31T23:13:33Z",
+    "message": "All services are operating normally."
+  },
+  "registeredDog": [
+    {
+      "nome": "lucas dos santos lopes",
+      "pao": "Pão Integral",
+      "salsicha": "Salsicha Artesanal de Porco",
+      "opcionais": [
+        "Cebola Picada",
+        "Mostarda",
+        "Maionese"
+      ],
+      "status": "solicitado",
+      "id": 1
+    },
+    {
+      "nome": "joaquim lopes",
+      "pao": "Pão Integral",
+      "salsicha": "Salsicha Artesanal de Porco",
+      "opcionais": [
+        "Mostarda",
+        "Ketchup",
+        "Maionese",
+        "Batata Palha"
+      ],
+      "status": "solicitado",
+      "id": 2
+    },
+    {
+      "nome": "liza borges",
+      "pao": "Pão de Hot Dog Tradicional",
+      "salsicha": "Salsicha Vegetariana (Soja)",
+      "opcionais": [
+        "Cebola Picada",
+        "Mostarda",
+        "Maionese"
+      ],
+      "status": "solicitado",
+      "id": 3
+    },
+    {
+      "nome": "betriz lopes",
+      "pao": "Pão Australiano",
+      "salsicha": "Salsicha Vegetariana (Soja)",
+      "opcionais": [
+        "Mostarda",
+        "Ketchup",
+        "Maionese"
+      ],
+      "status": "solicitado",
+      "id": 4
+    }
+  ]
+}
