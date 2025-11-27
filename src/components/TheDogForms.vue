@@ -55,7 +55,6 @@ import Message from './Message.vue';
 
 export default {
   name: 'TheDogForms',
-  // 3. CORREÇÃO: Bloco components movido para dentro do export default
   components: {
     Message
   },
@@ -72,78 +71,69 @@ export default {
       paes: [], 
       salsichas: [], 
       opcionaisData: [], 
-      msg: null
     };
   },
 
-  // aula 28
-  
   methods: {
+    // FUNÇÃO CORRIGIDA: Usa o caminho relativo para o arquivo estático no Vercel
     async getIngredientes(){
-      // ... (getIngredientes está correto)
       try {
-        const req = await fetch("http://localhost:3000/hotDogIngredients");
+        // 💡 CORREÇÃO: Busca o JSON na raiz do projeto (pasta public/)
+        const req = await fetch("/hotdogs.json");
+        
+        if (!req.ok) {
+            throw new Error('Erro ao carregar hotdogs.json');
+        }
+
         const data = await req.json();
 
-        const baseIngredients = data.filter(i => i.category === 'Base');
+        // NOVO: Acessa o array correto dentro do objeto JSON
+        const ingredientsData = data.hotDogIngredients;
+
+        const baseIngredients = ingredientsData.filter(i => i.category === 'Base');
+        
+        // Filtros originais (salsicha e pão são bases)
         this.paes = baseIngredients.filter(i => i.name.toLowerCase().includes('pão'));
         this.salsichas = baseIngredients.filter(i => i.name.toLowerCase().includes('salsicha'));
-        this.opcionaisData = data.filter(i => i.category !== 'Base');
+        
+        // Opcionais são os demais que não são Base
+        this.opcionaisData = ingredientsData.filter(i => i.category !== 'Base');
 
       } catch (error) {
         console.error("Erro ao carregar ingredientes:", error);
-        this.msg = "Não foi possível carregar os ingredientes. Verifique o JSON Server.";
+        this.msg = "Não foi possível carregar os ingredientes. Verifique se o hotdogs.json está na pasta public.";
         this.msgType = 'error';
+        setTimeout(() => this.msg = null, 5000); // Limpa o erro
       }
     },
     
+    // FUNÇÃO CORRIGIDA: Desativa a tentativa de POST
     async createDog() {
-      // Cria o objeto do pedido
+      // Cria o objeto do pedido (mantido)
       const dog = {
         nome: this.nome,
         pao: this.pao,
         salsicha: this.salsicha,
-        opcionais: Array.from(this.opcionais), // Boa prática
+        opcionais: Array.from(this.opcionais),
         status: this.status
       };
 
-      const dataJson = JSON.stringify(dog);
+      // 🛑 REQUISIÇÃO POST DESATIVADA: Arquivos estáticos no Vercel não aceitam escrita.
       
-      try {
-        const req = await fetch("http://localhost:3000/registeredDog", {
-          method: "POST",
-          // CORREÇÃO: Header deve ser "Content-Type" (com 'C' e 'T' maiúsculos, embora JSON Server seja flexível)
-          headers: { "Content-Type": "application/json" }, 
-          body: dataJson
-        }); 
+      // Simulação de sucesso
+      const simulatedId = Math.floor(Math.random() * 10000);
+      
+      this.msg = `[SIMULADO] Pedido de ${dog.nome} (Nº ${simulatedId}) realizado com sucesso! (POST desativado no Vercel estático).`; 
+      this.msgType = 'success';
 
-        const res = await req.json(); 
-
-        this.msg = "Pedido N ${res.id} realizado com sucesso";
-
-        // 2. LÓGICA DE MENSAGEM: Exibir sucesso ou erro
-        if (req.ok) {
-            this.msg = `Pedido de ${res.nome} (Nº ${res.id}) realizado com sucesso!`; 
-            this.msgType = 'success';
-        } else {
-            this.msg = "Erro ao processar o pedido. Tente novamente.";
-            this.msgType = 'error';
-        }
-        
-      } catch (error) {
-          console.error("Erro ao enviar o pedido:", error);
-          this.msg = "Erro de conexão ao enviar o pedido. Verifique seu JSON Server.";
-          this.msgType = 'error';
-      }
-
-      // 4. LIMPEZA: Unificada e correta
+      // 4. LIMPEZA
       this.nome = null;
       this.pao = null;
       this.salsicha = null;
-      this.opcionais = []; // Limpar array
+      this.opcionais = [];
 
-      // 5. Limpa a mensagem após 5 segundos
-      setTimeout(() => this.msg = null, 5000);
+      // 5. Limpa a mensagem após 10 segundos
+      setTimeout(() => this.msg = null, 10000); 
     }
   },
   
@@ -154,7 +144,7 @@ export default {
 </script>
 
 <style scoped>
-/* (Estilos CSS omitidos e estão corretos) */
+/* ESTILOS PADRÃO (DESKTOP) */
 #dog-forms {
   max-width: 400px;
   margin: 0 auto;
@@ -162,6 +152,26 @@ export default {
   border: 1px solid #ccc;
   border-radius: 8px;
 }
+
+
+
+/* 🌟 MEDIA QUERY PARA RESPONSIVIDADE (CELULARES) 🌟 */
+@media (max-width: 500px) {
+  #dog-forms {
+    max-width: 95%; /* Ocupa 95% da tela para deixar uma pequena margem */
+    padding: 15px;
+    margin: 20px auto; /* Mantém centralizado horizontalmente e adiciona margem vertical */
+  }
+
+}
+
+  /* ... o resto dos estilos responsivos ... */
+
+
+
+
+
+
 
 .input-container {
   display: flex;
@@ -210,5 +220,25 @@ select, input[type="text"] {
 
 .submit-btn:hover {
   background-color: #f5bc00;
+}
+
+/* 🌟 MEDIA QUERY PARA RESPONSIVIDADE (CELULARES) 🌟 */
+@media (max-width: 500px) {
+  #dog-forms {
+    /* Permite que o formulário ocupe quase toda a largura em telas estreitas */
+    max-width: 90%; 
+    padding: 15px;
+    margin: 0 auto;
+  }
+
+  /* Garante que o texto da label não fique muito grande no celular */
+  .input-container label {
+    font-size: 0.95em; 
+  }
+  
+  /* Ajusta o padding para telas estreitas */
+  .checkbox-container {
+      padding-right: 10px;
+  }
 }
 </style>

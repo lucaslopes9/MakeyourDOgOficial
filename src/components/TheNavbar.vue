@@ -1,4 +1,3 @@
-
 <template>
   <div id="nav">
     <router-link to="/" class="logo-url">
@@ -20,24 +19,30 @@ export default {
 </script>
 
 <style scoped>
+/* ESTILOS PADRÃO (DESKTOP) - LOGO ESQUERDA, LINKS DIREITA */
 #nav {
-  background-color: #FCBA03;
+  background-color: #333; /* Cor de fundo principal */
   border-bottom: 4px solid #222;
-  /* Remova o padding duplicado aqui: padding: 15px 50px; */
   display: flex;
-  align-items: center;
   
-  /* MUDANÇA ESSENCIAL: Espaça os elementos, jogando o primeiro para a esquerda e o último para a direita */
+  /* 🌟 CORREÇÃO: Garante o alinhamento central vertical */
+  align-items: center; 
+  
+  /* 🌟 CORREÇÃO: Coloca logo em um canto e links no outro */
   justify-content: space-between; 
   
-  background-color: #333;
-  padding: 15px; /* Use o padding aqui */
+  padding: 15px; 
+  
+  /* Adicionado para fixar no topo, como corrigimos anteriormente */
+  position: fixed; 
+  top: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 
-
 #nav a {
-  color:  #FCBA03;
+  color: #FCBA03;
   text-decoration: none;
   margin-right: 20px;
   font-weight: bold;
@@ -48,8 +53,8 @@ export default {
 }
 
 .logo-url{
-  margin: auto;
-  margin-left:0;
+  /* Garante que o logo fique na extremidade esquerda */
+  margin-right: auto;
 }
 
 #logo {
@@ -59,5 +64,32 @@ export default {
 
 #nav a:hover{
   color:#fff;
+}
+
+
+/* 🌟 MEDIA QUERY PARA TELAS PEQUENAS (Celulares) 🌟 */
+@media (max-width: 600px) {
+  #nav {
+    flex-direction: column; /* Empilha verticalmente no celular */
+    align-items: center;
+    padding: 10px 0; /* Ajusta o padding verticalmente no celular */
+  }
+
+  .nav-links {
+    display: flex;
+    margin-top: 10px;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  #nav a {
+    margin: 0 10px;
+    font-size: 0.9em;
+  }
+
+  .logo-url{
+    /* Remove a margem auto para centralizar o logo */
+    margin: 0; 
+  }
 }
 </style>

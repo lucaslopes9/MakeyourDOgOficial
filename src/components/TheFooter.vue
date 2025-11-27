@@ -31,6 +31,7 @@ export default {
 
 /* 🌟 REGRA ADICIONADA: Seleciona o parágrafo dentro do footer e aplica a cor desejada 🌟 */
 .footer p {
+  
   color: #FCBA03;
   font-weight: bold; /* Adicionado para destacar */
 }

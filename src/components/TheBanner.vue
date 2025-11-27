@@ -36,4 +36,24 @@ export default{
     text-align: left; 
 }
 
+
+
+@media (max-width: 768px) {
+  #main-banner h1{
+    margin-left: 20px; /* Reduz drasticamente a margem em tablets */
+    font-size: 40px; 
+    padding: 20px;
+  }
+
+
+  @media (max-width: 480px) {
+  #main-banner h1{
+    margin-left: 10px; /* Minimiza a margem em celulares */
+    font-size: 30px; 
+    padding: 15px;
+  }
+}
+
+}
+
 </style>

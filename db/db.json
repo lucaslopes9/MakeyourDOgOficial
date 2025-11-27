@@ -97,55 +97,5 @@
     "lastUpdate": "2025-07-31T23:13:33Z",
     "message": "All services are operating normally."
   },
-  "registeredDog": [
-    {
-      "nome": "lucas dos santos lopes",
-      "pao": "Pão Integral",
-      "salsicha": "Salsicha Artesanal de Porco",
-      "opcionais": [
-        "Cebola Picada",
-        "Mostarda",
-        "Maionese"
-      ],
-      "status": "solicitado",
-      "id": 1
-    },
-    {
-      "nome": "joaquim lopes",
-      "pao": "Pão Integral",
-      "salsicha": "Salsicha Artesanal de Porco",
-      "opcionais": [
-        "Mostarda",
-        "Ketchup",
-        "Maionese",
-        "Batata Palha"
-      ],
-      "status": "solicitado",
-      "id": 2
-    },
-    {
-      "nome": "liza borges",
-      "pao": "Pão de Hot Dog Tradicional",
-      "salsicha": "Salsicha Vegetariana (Soja)",
-      "opcionais": [
-        "Cebola Picada",
-        "Mostarda",
-        "Maionese"
-      ],
-      "status": "solicitado",
-      "id": 3
-    },
-    {
-      "nome": "betriz lopes",
-      "pao": "Pão Australiano",
-      "salsicha": "Salsicha Vegetariana (Soja)",
-      "opcionais": [
-        "Mostarda",
-        "Ketchup",
-        "Maionese"
-      ],
-      "status": "solicitado",
-      "id": 4
-    }
-  ]
+  "registeredDog": []
 }
